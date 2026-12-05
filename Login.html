@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BVR Brothers Jewellery and Works - Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #08231d;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        /* =========================
+           MAIN LOGIN CONTAINER
+        ========================== */
+
+        .login-container {
+            width: 1050px;
+            height: 620px;
+
+            background: #fafbf8;
+
+            display: flex;
+
+            overflow: hidden;
+
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+
+        /* =========================
+           LEFT SIDE
+        ========================== */
+
+        .left-section {
+            width: 48%;
+
+            padding: 30px 45px;
+
+            background: #fafbf8;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+        .brand-name {
+            font-family: Georgia, serif;
+
+            font-size: 19px;
+
+            letter-spacing: 4px;
+
+            color: #17251f;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+
+            letter-spacing: 1.8px;
+
+            color: #a27a25;
+
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           FORM CARD
+        ========================== */
+
+        .form-card {
+
+            border: 1px solid #222;
+
+            border-radius: 0 35px 0 35px;
+
+            padding: 38px 35px;
+
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+
+        .form-card h1 {
+
+            text-align: center;
+
+            font-family: Georgia, serif;
+
+            font-size: 27px;
+
+            letter-spacing: 1px;
+
+            color: #17251f;
+
+            margin-bottom: 8px;
+        }
+
+
+        .welcome-text {
+
+            text-align: center;
+
+            font-size: 12px;
+
+            color: #777;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           INPUTS
+        ========================== */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: #333;
+
+            margin-bottom: 6px;
+        }
+
+
+        .input-wrapper {
+
+            position: relative;
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            height: 42px;
+
+            border: none;
+
+            border-bottom: 1px solid #d2d2d2;
+
+            background: transparent;
+
+            outline: none;
+
+            padding: 0 5px;
+
+            font-size: 13px;
+
+            color: #333;
+        }
+
+
+        .input-wrapper input:focus {
+
+            border-bottom: 1px solid #a27a25;
+        }
+
+
+        .input-wrapper input::placeholder {
+
+            color: #aaa;
+        }
+
+
+        /* =========================
+           PASSWORD EYE
+        ========================== */
+
+        .eye {
+
+            position: absolute;
+
+            right: 5px;
+
+            top: 11px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           ERROR
+        ========================== */
+
+        .error {
+
+            display: none;
+
+            color: #b44b42;
+
+            font-size: 11px;
+
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           OPTIONS
+        ========================== */
+
+        .login-options {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin: 2px 0 20px;
+
+            font-size: 11px;
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color: #777;
+        }
+
+
+        .remember input {
+
+            accent-color: #173c32;
+        }
+
+
+        .forgot {
+
+            color: #a27a25;
+
+            text-decoration: none;
+        }
+
+
+        .forgot:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =========================
+           LOGIN BUTTON
+        ========================== */
+
+        .login-button {
+
+            width: 100%;
+
+            height: 43px;
+
+            border: none;
+
+            border-radius: 4px;
+
+            background: #173c32;
+
+            color: white;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            letter-spacing: 1px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .login-button:hover {
+
+            background: #0d2d25;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        .secure-text {
+
+            text-align: center;
+
+            margin-top: 20px;
+
+            font-size: 10px;
+
+            color: #999;
+        }
+
+
+        /* =========================
+           RIGHT IMAGE
+        ========================== */
+
+        .right-section {
+
+            width: 52%;
+
+            padding: 8px;
+
+            background: #f0e8da;
+        }
+
+
+        .jewellery-image {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            border-radius: 30px 0 0 0;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+
+                width: 100%;
+
+                height: auto;
+
+                flex-direction: column;
+            }
+
+            .left-section,
+            .right-section {
+
+                width: 100%;
+            }
+
+            .left-section {
+
+                padding: 25px;
+            }
+
+            .right-section {
+
+                height: 450px;
+            }
+
+            .jewellery-image {
+
+                min-height: 450px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <!-- =========================
+         LEFT LOGIN SECTION
+    ========================== -->
+
+    <div class="left-section">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-name">
+                BVR Brothers Jewellery and Works
+            </div>
+
+            <div class="brand-subtitle">
+                JEWELLERY WHOLESALE MANAGEMENT SYSTEM
+            </div>
+
+        </div>
+
+
+
+        <!-- LOGIN FORM -->
+
+        <div class="form-card">
+
+
+            <h1>
+                WELCOME BACK
+            </h1>
+
+
+            <p class="welcome-text">
+                Sign in to access your management dashboard
+            </p>
+
+
+
+            <form id="loginForm">
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your Gmail address"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div
+                        class="error"
+                        id="usernameError">
+
+                        Please enter a valid Gmail address.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                        <span
+                            class="eye"
+                            id="eye"
+                            onclick="togglePassword()">
+
+                            👁
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="error"
+                        id="passwordError">
+
+                        Please enter your password.
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- REMEMBER + FORGOT -->
+
+                <div class="login-options">
+
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="rememberMe"
+                        >
+
+                        Remember me
+
+                    </label>
+
+
+                    <a
+                        href="#"
+                        class="forgot">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    LOGIN
+
+                </button>
+
+
+                <div class="secure-text">
+
+                    🔒 Secure Login • Your information is protected
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         RIGHT JEWELLERY IMAGE
+    ========================== -->
+
+    <div class="right-section">
+
+        <img
+            src="jewellery.jpg"
+            alt="Celestial Charms Jewellery"
+            class="jewellery-image"
+        >
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+    /* =========================
+       PASSWORD VISIBILITY
+    ========================== */
+
+    function togglePassword() {
+
+        const password =
+            document.getElementById("password");
+
+        const eye =
+            document.getElementById("eye");
+
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            eye.textContent = "🙈";
+
+        }
+
+        else {
+
+            password.type = "password";
+
+            eye.textContent = "👁";
+
+        }
+
+    }
+
+
+
+    /* =========================
+       LOGIN VALIDATION
+    ========================== */
+
+    document
+        .getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+
+            event.preventDefault();
+
+
+            const username =
+                document
+                    .getElementById("username")
+                    .value
+                    .trim();
+
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value
+                    .trim();
+
+
+            const usernameError =
+                document.getElementById(
+                    "usernameError"
+                );
+
+
+            const passwordError =
+                document.getElementById(
+                    "passwordError"
+                );
+
+
+            usernameError.style.display =
+                "none";
+
+
+            passwordError.style.display =
+                "none";
+
+
+            let valid = true;
+
+
+            /* Gmail validation */
+
+            const gmailPattern =
+                /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+
+            if (!gmailPattern.test(username)) {
+
+                usernameError.style.display =
+                    "block";
+
+                valid = false;
+
+            }
+
+
+            /* Password validation */
+
+            if (password === "") {
+
+                passwordError.style.display =
+                    "block";
+
+                valid = false;
+
+            }
+
+
+            /* LOGIN SUCCESS */
+
+            if (valid) {
+
+                /*
+                    Your dashboard is dashboard.php
+                */
+
+                window.location.href =
+                    "dashboard.php";
+
+            }
+
+        });
+
+</script>
+
+
+</body>
+</html>

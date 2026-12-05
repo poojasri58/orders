@@ -1,0 +1,882 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --emerald: #063C32;
+    --emerald-dark: #022B24;
+    --emerald-soft: #0A4B3F;
+
+    --gold: #D9A441;
+    --gold-soft: #E8C978;
+    --gold-dark: #B98525;
+
+    --ivory: #F8F4EA;
+    --cream: #FCFAF4;
+
+    --ink: #1B2A26;
+    --muted: #68736F;
+    --line: #E5DFD0;
+
+    --danger: #B84A43;
+    --white: #FFFFFF;
+}
+
+
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #F8F4EA 0%,
+        #FFFDF8 52%,
+        #EEF5F1 100%
+    );
+
+    color: var(--ink);
+
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ==============================
+   MAIN APPLICATION
+============================== */
+
+.app-shell,
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+    width: 255px;
+    min-height: 100vh;
+    flex: 0 0 255px;
+
+    background: linear-gradient(
+        180deg,
+        var(--emerald-dark),
+        var(--emerald)
+    );
+
+    color: white;
+
+    padding: 24px 16px;
+
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+
+    box-shadow: 8px 0 28px rgba(2, 43, 36, 0.12);
+
+    z-index: 20;
+}
+
+
+/* ==============================
+   COMPANY NAME
+============================== */
+
+.company-name {
+    text-align: center;
+
+    padding: 10px 8px 22px;
+
+    border-bottom: 1px solid rgba(232, 201, 120, 0.22);
+}
+
+.company-name h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+
+    color: var(--gold-soft);
+
+    font-size: 25px;
+
+    letter-spacing: 0.3px;
+
+    margin: 0;
+}
+
+.company-name p {
+    color: #D8E2DD;
+
+    font-size: 12px;
+
+    margin: 5px 0 0;
+
+    letter-spacing: 1.4px;
+
+    text-transform: uppercase;
+}
+
+
+/* ==============================
+   SIDEBAR MENU
+============================== */
+
+.menu {
+    margin-top: 22px;
+}
+
+.menu a,
+.orders-button {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    color: #EDF4F0;
+
+    padding: 12px 14px;
+
+    margin: 4px 0;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    transition: 0.22s ease;
+
+    font-size: 14px;
+}
+
+.menu a i,
+.orders-button i {
+    font-size: 17px;
+
+    color: var(--gold-soft);
+}
+
+
+/* Hover */
+
+.menu a:hover,
+.orders-button:hover {
+    background: rgba(217, 164, 65, 0.12);
+
+    border-color: rgba(232, 201, 120, 0.22);
+
+    color: white;
+
+    transform: translateX(2px);
+}
+
+
+/* Active page */
+
+.menu .active {
+    background: linear-gradient(
+        90deg,
+        rgba(217, 164, 65, 0.22),
+        rgba(217, 164, 65, 0.08)
+    );
+
+    border-color: rgba(232, 201, 120, 0.4);
+
+    color: white;
+
+    font-weight: 700;
+
+    box-shadow: inset 3px 0 var(--gold);
+}
+
+.menu .active i {
+    color: var(--gold-soft);
+}
+
+
+/* ==============================
+   ORDERS DROPDOWN
+============================== */
+
+.orders-menu {
+    margin: 4px 0;
+}
+
+.orders-button {
+    justify-content: space-between;
+
+    cursor: pointer;
+}
+
+.orders-button span {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.orders-submenu {
+    display: none;
+
+    margin: 2px 0 8px 17px;
+
+    padding-left: 8px;
+
+    border-left: 1px solid rgba(232, 201, 120, 0.25);
+}
+
+.orders-submenu.show {
+    display: block;
+}
+
+.orders-submenu a {
+    font-size: 13px;
+
+    padding: 9px 12px;
+
+    margin: 2px 0;
+}
+
+
+/* ==============================
+   LOGOUT
+============================== */
+
+.logout-link {
+    color: #F5D4D0 !important;
+
+    margin-top: 18px !important;
+}
+
+.logout-link:hover {
+    background: rgba(184, 74, 67, 0.18) !important;
+
+    border-color: rgba(184, 74, 67, 0.3) !important;
+}
+
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.page-main,
+.main-content {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 30px 34px;
+}
+
+
+/* ==============================
+   PAGE HEADER
+============================== */
+
+.top-header,
+.page-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.top-header h1,
+.page-title,
+.page-header h1,
+.page-header h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+
+    color: var(--emerald);
+
+    margin: 0;
+
+    font-weight: 600;
+}
+
+.top-header h1 {
+    font-size: 31px;
+}
+
+.page-title,
+.page-header h1,
+.page-header h2 {
+    font-size: 30px;
+}
+
+
+/* Gold underline */
+
+.top-header h1::after,
+.page-title::after,
+.page-header h1::after,
+.page-header h2::after {
+    content: '';
+
+    display: block;
+
+    width: 48px;
+
+    height: 2px;
+
+    background: var(--gold);
+
+    margin-top: 7px;
+}
+
+
+/* ==============================
+   ACCOUNT BUTTON
+============================== */
+
+.account-button {
+    background: var(--emerald);
+
+    color: white;
+
+    border: 1px solid rgba(217, 164, 65, 0.45);
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    box-shadow: 0 6px 16px rgba(6, 60, 50, 0.12);
+}
+
+.account-button:hover {
+    background: var(--emerald-soft);
+
+    color: white;
+}
+
+
+/* ==============================
+   CARDS
+============================== */
+
+.card,
+.orders-section,
+.bottom-card,
+.container-box,
+.page-container {
+    background: rgba(255, 255, 255, 0.94) !important;
+
+    border: 1px solid var(--line) !important;
+
+    border-radius: 14px !important;
+
+    box-shadow:
+        0 8px 24px rgba(6, 60, 50, 0.07) !important;
+}
+
+
+/* Dashboard cards */
+
+.card {
+    border-left: 4px solid var(--gold) !important;
+}
+
+.card h3,
+.orders-section h2,
+.bottom-card h3 {
+    color: var(--emerald);
+}
+
+.card a,
+.bottom-card a {
+    color: var(--gold-dark) !important;
+}
+
+
+/* Bottom cards */
+
+.bottom-card {
+    border-top: 4px solid var(--gold) !important;
+}
+
+.bottom-card i {
+    color: var(--gold) !important;
+}
+
+
+/* ==============================
+   TABLES
+============================== */
+
+table {
+    border-color: var(--line) !important;
+}
+
+th {
+    background: var(--emerald) !important;
+
+    color: white !important;
+
+    border-color: var(--emerald-soft) !important;
+}
+
+th,
+td {
+    padding: 12px !important;
+}
+
+
+/* Alternate rows */
+
+tbody tr:nth-child(even),
+tr:nth-child(even) {
+    background: #FBFAF5;
+}
+
+
+/* Hover */
+
+tbody tr:hover {
+    background: #F5EFDF !important;
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.btn-primary,
+.add-button,
+.add-button.btn,
+.dashboard-button,
+.account-button {
+    border-radius: 9px !important;
+}
+
+
+/* Gold buttons */
+
+.btn-primary,
+.add-button {
+    background: var(--gold) !important;
+
+    border-color: var(--gold) !important;
+
+    color: var(--emerald-dark) !important;
+
+    font-weight: 700;
+}
+
+.btn-primary:hover,
+.add-button:hover {
+    background: var(--gold-soft) !important;
+
+    border-color: var(--gold-soft) !important;
+
+    color: var(--emerald-dark) !important;
+}
+
+
+/* Emerald buttons */
+
+.dashboard-button {
+    background: var(--emerald) !important;
+
+    border-color: var(--emerald) !important;
+
+    color: white !important;
+}
+
+.dashboard-button:hover {
+    background: var(--emerald-soft) !important;
+}
+
+
+/* Warning */
+
+.btn-warning {
+    background: var(--gold-soft) !important;
+
+    border-color: var(--gold-soft) !important;
+
+    color: var(--emerald-dark) !important;
+}
+
+
+/* Delete */
+
+.btn-danger {
+    background: var(--danger) !important;
+
+    border-color: var(--danger) !important;
+}
+
+
+/* ==============================
+   FORMS
+============================== */
+
+.form-control,
+.form-select {
+    border: 1px solid #D8D2C4 !important;
+
+    border-radius: 8px !important;
+
+    background: #FFFDF9 !important;
+
+    color: var(--ink) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold) !important;
+
+    box-shadow:
+        0 0 0 0.2rem rgba(217, 164, 65, 0.14) !important;
+}
+
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard-container .sidebar {
+    position: sticky;
+}
+
+.top-cards {
+    gap: 20px;
+}
+
+.bottom-cards {
+    gap: 20px;
+}
+
+
+/* Progress status */
+
+.progress-status {
+    background: var(--gold-soft) !important;
+
+    color: var(--emerald-dark) !important;
+}
+
+
+/* ==============================
+   GENERIC PAGE CONTAINERS
+============================== */
+
+.page-container,
+.container-box {
+    padding: 28px !important;
+}
+
+.main-container {
+    padding: 0 !important;
+}
+
+
+/* Search */
+
+.search-box input {
+    border-radius: 9px !important;
+}
+
+
+/* ==============================
+   ITEM SECTION
+============================== */
+
+.item-page-title,
+.page-title {
+    color: var(--emerald) !important;
+}
+
+.page-title i {
+    color: var(--gold) !important;
+}
+
+
+/* Add Item Modal */
+
+#addItemModal .modal-content {
+    border: 1px solid var(--line) !important;
+
+    border-radius: 15px !important;
+
+    box-shadow:
+        0 20px 60px rgba(2, 43, 36, 0.25) !important;
+}
+
+
+/* Modal Header */
+
+#addItemModal .modal-header {
+    background: linear-gradient(
+        100deg,
+        var(--emerald-dark),
+        var(--emerald)
+    ) !important;
+
+    color: white !important;
+}
+
+
+/* Modal Section Titles */
+
+#addItemModal .section-title {
+    color: var(--emerald) !important;
+
+    border-bottom-color: var(--gold) !important;
+}
+
+
+/* Order information */
+
+#addItemModal .order-info {
+    background: var(--ivory) !important;
+
+    border-color: var(--line) !important;
+}
+
+
+/* Modal Footer */
+
+#addItemModal .modal-footer {
+    background: #FBFAF5 !important;
+
+    border-top: 1px solid var(--line) !important;
+}
+
+
+/* ==============================
+   CUSTOMER PAGE
+============================== */
+
+.customer-card,
+.customer-container {
+    background: white;
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 24px rgba(6, 60, 50, 0.07);
+}
+
+.customer-title {
+    color: var(--emerald);
+
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+.customer-title i {
+    color: var(--gold);
+}
+
+
+/* ==============================
+   ORDERS PAGE
+============================== */
+
+.order-card,
+.orders-card {
+    background: white;
+
+    border: 1px solid var(--line);
+
+    border-radius: 14px;
+
+    box-shadow: 0 8px 24px rgba(6, 60, 50, 0.07);
+}
+
+.order-card h3,
+.orders-card h3 {
+    color: var(--emerald);
+
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+
+/* ==============================
+   GOLD DECORATIVE ELEMENTS
+============================== */
+
+.gold-text {
+    color: var(--gold) !important;
+}
+
+.emerald-text {
+    color: var(--emerald) !important;
+}
+
+.gold-border {
+    border-color: var(--gold) !important;
+}
+
+.emerald-border {
+    border-color: var(--emerald) !important;
+}
+
+
+/* ==============================
+   BADGES
+============================== */
+
+.badge-gold {
+    background: var(--gold-soft);
+
+    color: var(--emerald-dark);
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.badge-emerald {
+    background: var(--emerald);
+
+    color: white;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* ==============================
+   SCROLLBAR
+============================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-dark);
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 1000px) {
+
+    .sidebar {
+        width: 220px;
+
+        flex-basis: 220px;
+    }
+
+    .page-main,
+    .main-content {
+        padding: 24px;
+    }
+
+    .top-cards,
+    .bottom-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .app-shell,
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+
+        flex-basis: auto;
+
+        height: auto;
+
+        min-height: auto;
+
+        position: relative;
+    }
+
+    .page-main,
+    .main-content {
+        padding: 18px;
+    }
+
+    .top-cards,
+    .bottom-cards {
+        grid-template-columns: 1fr !important;
+    }
+
+    .top-header,
+    .page-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .company-name {
+        padding-bottom: 16px;
+    }
+
+    .menu {
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 3px;
+    }
+
+    .orders-menu {
+        margin: 0;
+    }
+
+    .orders-submenu {
+        grid-column: 1 / -1;
+    }
+}
