@@ -11,7 +11,7 @@ A PHP and MySQL order management application for jewellery work. It includes ord
 ## Local setup
 
 1. Create a MySQL database named `orders_db`.
-2. Import the project's application tables into that database. The repository currently contains only `password_reset_email_codes.sql`, which creates the table needed for password reset; it is not a complete application schema or data export.
+2. Import `database_schema.sql` into that database. This is an empty schema reconstructed from the PHP queries; it does not contain the original records and may need adjustment if your friend used a different schema version. The original database export from your friend is the best source if it is available.
 3. Configure the connection in `db.php` for your local MySQL host, port, username, and password.
 4. Serve this directory through Apache/PHP and open `Login.php`.
 
@@ -21,4 +21,4 @@ See [PASSWORD_RESET_SETUP.md](PASSWORD_RESET_SETUP.md) for the SMTP settings and
 
 ## Deployment notes
 
-Configure production database credentials for the hosting provider; local settings in `db.php` will not work on a hosted database. Export and import your database separately from the PHP source. Keep private database exports and backups outside this repository.
+Configure production database credentials for the hosting provider; local settings in `db.php` will not work on a hosted database. Keep database exports containing private records and backups outside this repository.
