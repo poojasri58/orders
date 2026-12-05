@@ -1,10 +1,10 @@
 <?php
-// Copy this file to db.local.php and replace these values.
-// db.local.php is ignored by Git; never commit the real password.
+// Copy this file to db.local.php and enter the MySQL password from
+// InfinityFree's MySQL Details page. db.local.php is ignored by Git.
 return [
-    "host" => "localhost",
+    "host" => "sql301.infinityfree.com",
     "port" => 3306,
-    "username" => "root",
+    "username" => "if0_43621378",
     "password" => "",
-    "database" => "orders_db",
+    "database" => "if0_43621378_orders_db",
 ];
