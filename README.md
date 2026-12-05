@@ -12,7 +12,7 @@ A PHP and MySQL order management application for jewellery work. It includes ord
 
 1. Create a MySQL database named `orders_db`.
 2. Import `database_schema.sql` into that database. This is an empty schema reconstructed from the PHP queries; it does not contain the original records and may need adjustment if your friend used a different schema version. The original database export from your friend is the best source if it is available.
-3. Configure the connection in `db.php` for your local MySQL host, port, username, and password.
+3. Copy `db.local.php.example` to `db.local.php` and enter your local MySQL host, port, username, and password. The real config file is ignored by Git.
 4. Serve this directory through Apache/PHP and open `Login.php`.
 
 ## Password reset email
@@ -21,4 +21,4 @@ See [PASSWORD_RESET_SETUP.md](PASSWORD_RESET_SETUP.md) for the SMTP settings and
 
 ## Deployment notes
 
-Configure production database credentials for the hosting provider; local settings in `db.php` will not work on a hosted database. Keep database exports containing private records and backups outside this repository.
+For hosting, upload `db.php` and a private `db.local.php` containing the hosting provider's database details. Do not commit the real config file or database exports containing private records to this repository.
