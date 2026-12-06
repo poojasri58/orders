@@ -76,10 +76,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                             $consume->close();
 
                             if ($consumed) {
-                                session_regenerate_id(true);
                                 $_SESSION["email_verified_reset_user_id"] = $userId;
                                 $_SESSION["email_reset_verified_at"] = time();
                                 unset($_SESSION["email_reset_user_id"]);
+                                session_write_close();
                                 header("Location: reset_password.php");
                                 exit;
                             }

@@ -80,8 +80,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                         . ". It expires in 10 minutes. If you did not request this code, ignore this email."
                                 );
                                 if ($sent) {
-                                    session_regenerate_id(true);
                                     $_SESSION["email_reset_user_id"] = $userId;
+                                    session_write_close();
                                     header("Location: verify_email_code.php");
                                     exit;
                                 }
