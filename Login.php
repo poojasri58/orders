@@ -1163,7 +1163,7 @@ Sign Up
 <div class="right-section">
 
 <img
-src="jewellery.jpg"
+src="jewellery.jpg.png"
 alt="Celestial Charms Jewellery"
 class="jewellery-image">
 
