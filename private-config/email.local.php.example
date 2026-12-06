@@ -1,0 +1,7 @@
+<?php
+return [
+    "SMTP_HOST" => "smtp.gmail.com",
+    "SMTP_PORT" => "587",
+    "SMTP_USERNAME" => "your-gmail-address@gmail.com",
+    "SMTP_APP_PASSWORD" => "your-16-character-google-app-password",
+];

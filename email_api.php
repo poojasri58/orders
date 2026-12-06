@@ -34,9 +34,16 @@ function smtpCommand($socket, string $command, array $expectedCodes): string
 
 function smtpSetting(string $name, string $default = ""): string
 {
+    static $localConfig = null;
+    if ($localConfig === null) {
+        $configPath = __DIR__ . "/private-config/email.local.php";
+        $loadedConfig = is_file($configPath) ? require $configPath : [];
+        $localConfig = is_array($loadedConfig) ? $loadedConfig : [];
+    }
+
     $value = getenv($name);
     if ($value === false || $value === "") {
-        $value = $_SERVER[$name] ?? $default;
+        $value = $_SERVER[$name] ?? ($localConfig[$name] ?? $default);
     }
     return trim((string)$value);
 }

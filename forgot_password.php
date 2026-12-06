@@ -87,15 +87,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                 if ($sent) {
                                     $verificationUserId = $userId;
                                     $notice = "A verification code was sent. Enter it below.";
-                                }
-
-                                $remove = $conn->prepare(
-                                    "DELETE FROM password_reset_email_codes WHERE user_id = ?"
-                                );
-                                if ($remove) {
-                                    $remove->bind_param("i", $userId);
-                                    $remove->execute();
-                                    $remove->close();
+                                } else {
+                                    $error = "The code could not be emailed. Check the SMTP settings on the hosting account.";
+                                    $remove = $conn->prepare(
+                                        "DELETE FROM password_reset_email_codes WHERE user_id = ?"
+                                    );
+                                    if ($remove) {
+                                        $remove->bind_param("i", $userId);
+                                        $remove->execute();
+                                        $remove->close();
+                                    }
                                 }
                             }
                             $save->close();

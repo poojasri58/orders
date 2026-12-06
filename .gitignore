@@ -3,6 +3,7 @@
 .env.*
 !.env.example
 db.local.php
+private-config/email.local.php
 
 # Database exports and local backups
 database-dumps/
