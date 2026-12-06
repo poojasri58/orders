@@ -8,6 +8,7 @@ require_once "email_api.php";
 $error = "";
 $notice = "";
 $email = trim($_POST["email"] ?? "");
+$verificationUserId = 0;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -54,8 +55,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     if ($recent) {
                         // Reuse the active code during the resend cooldown and let the
                         // user continue without relying on a PHP session.
-                        header("Location: verify_email_code.php?user_id=" . $userId);
-                        exit;
+                        $verificationUserId = $userId;
+                        $notice = "A code was sent recently. Enter that code below.";
                     } else {
                         $code = (string)random_int(100000, 999999);
                         $codeHash = hash("sha256", $code);
@@ -84,8 +85,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                         . ". It expires in 10 minutes. If you did not request this code, ignore this email."
                                 );
                                 if ($sent) {
-                                    header("Location: verify_email_code.php?user_id=" . $userId);
-                                    exit;
+                                    $verificationUserId = $userId;
+                                    $notice = "A verification code was sent. Enter it below.";
                                 }
 
                                 $remove = $conn->prepare(
@@ -111,7 +112,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Forgot Password</title>
+<title><?= $verificationUserId > 0 ? "Enter Verification Code" : "Admin Forgot Password" ?></title>
 <style>
 *{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#08231d;padding:20px}
@@ -126,6 +127,17 @@ a{display:block;text-align:center;margin-top:20px;color:#246044;text-decoration:
 </head>
 <body>
 <main class="card">
+<?php if ($verificationUserId > 0): ?>
+<h1>Enter Verification Code</h1>
+<p>Enter the six-digit code sent to your Admin email address.</p>
+<?php if ($notice !== ""): ?><div class="msg"><?= htmlspecialchars($notice, ENT_QUOTES, "UTF-8") ?></div><?php endif; ?>
+<form method="post" action="verify_email_code.php">
+<input type="hidden" name="user_id" value="<?= $verificationUserId ?>">
+<label for="code">Verification code</label>
+<input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="one-time-code" required>
+<button type="submit">Verify Code</button>
+</form>
+<?php else: ?>
 <h1>Forgot Password?</h1>
 <p>Enter the email address for your Admin account. We will send a one-time verification code by email.</p>
 <?php if ($error !== ""): ?><div class="err"><?= htmlspecialchars($error, ENT_QUOTES, "UTF-8") ?></div><?php endif; ?>
@@ -136,6 +148,7 @@ a{display:block;text-align:center;margin-top:20px;color:#246044;text-decoration:
        value="<?= htmlspecialchars($email, ENT_QUOTES, "UTF-8") ?>">
 <button type="submit">Email Verification Code</button>
 </form>
+<?php endif; ?>
 <a href="Login.php">Back to Login</a>
 </main>
 </body>
