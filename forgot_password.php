@@ -1,5 +1,4 @@
 <?php
-session_start();
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Pragma: no-cache");
 
@@ -54,10 +53,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                     if ($recent) {
                         // Reuse the active code during the resend cooldown and let the
-                        // user continue to the verification form.
-                        $_SESSION["email_reset_user_id"] = $userId;
-                        session_write_close();
-                        header("Location: verify_email_code.php");
+                        // user continue without relying on a PHP session.
+                        header("Location: verify_email_code.php?user_id=" . $userId);
                         exit;
                     } else {
                         $code = (string)random_int(100000, 999999);
@@ -87,9 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                                         . ". It expires in 10 minutes. If you did not request this code, ignore this email."
                                 );
                                 if ($sent) {
-                                    $_SESSION["email_reset_user_id"] = $userId;
-                                    session_write_close();
-                                    header("Location: verify_email_code.php");
+                                    header("Location: verify_email_code.php?user_id=" . $userId);
                                     exit;
                                 }
 
