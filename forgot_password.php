@@ -52,7 +52,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     }
                     $cooldown->close();
 
-                    if (!$recent) {
+                    if ($recent) {
+                        // Reuse the active code during the resend cooldown and let the
+                        // user continue to the verification form.
+                        $_SESSION["email_reset_user_id"] = $userId;
+                        session_write_close();
+                        header("Location: verify_email_code.php");
+                        exit;
+                    } else {
                         $code = (string)random_int(100000, 999999);
                         $codeHash = hash("sha256", $code);
                         $save = $conn->prepare(
